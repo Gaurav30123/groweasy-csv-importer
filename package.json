@@ -1,0 +1,24 @@
+{
+  "name": "groweasy-csv-importer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered CSV importer for GrowEasy CRM lead records.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"pnpm --filter @groweasy/api dev\" \"pnpm --filter @groweasy/web dev\"",
+    "build": "pnpm --filter @groweasy/shared build && pnpm --filter @groweasy/api build && pnpm --filter @groweasy/web build",
+    "test": "pnpm --filter @groweasy/shared build && pnpm --filter @groweasy/api test",
+    "lint": "pnpm --filter @groweasy/web lint",
+    "typecheck": "pnpm --filter @groweasy/shared build && pnpm --filter @groweasy/api typecheck && pnpm --filter @groweasy/web typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
