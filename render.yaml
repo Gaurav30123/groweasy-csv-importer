@@ -1,0 +1,14 @@
+﻿services:
+  - type: web
+    name: groweasy-csv-importer-api
+    env: node
+    plan: free
+    buildCommand: corepack enable && corepack prepare pnpm@10.14.0 --activate && pnpm install --frozen-lockfile && pnpm --filter @groweasy/shared build && pnpm --filter @groweasy/api build
+    startCommand: pnpm --filter @groweasy/api start
+    envVars:
+      - key: API_PORT
+        value: 4000
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_API_KEY
+        sync: false

@@ -2,6 +2,7 @@
   "name": "groweasy-csv-importer",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@10.14.0",
   "description": "AI-powered CSV importer for GrowEasy CRM lead records.",
   "workspaces": [
     "apps/*",
